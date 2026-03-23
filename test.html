@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube 字幕英语学习 - 测试页面</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1a1a1a;
+      color: #fff;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    h1 {
+      text-align: center;
+      color: #F97316;
+    }
+    .test-section {
+      background: #2a2a2a;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+    }
+    .word {
+      cursor: pointer;
+      padding: 4px 8px;
+      margin: 0 2px;
+      border-radius: 4px;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+    .word:hover {
+      transform: scale(1.1);
+    }
+    .word-known {
+      color: #9CA3AF;
+      background: rgba(156, 163, 175, 0.1);
+    }
+    .word-priority {
+      color: #F97316;
+      background: rgba(249, 115, 22, 0.15);
+      font-weight: bold;
+    }
+    .word-unknown {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .legend {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin: 20px 0;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .legend-word {
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎓 YouTube 字幕英语学习插件</h1>
+    
+    <div class="test-section">
+      <h2>单词颜色说明</h2>
+      <div class="legend">
+        <div class="legend-item">
+          <span class="legend-word word-known">known</span>
+          <span>已知单词（灰色）</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-word word-priority">important</span>
+          <span>高频词（橙色）</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-word word-unknown">unknown</span>
+          <span>未知单词（白色）</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-section">
+      <h2>示例字幕 1</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 4px; padding: 16px; background: rgba(0,0,0,0.3); border-radius: 8px;">
+        <span class="word word-known">Welcome</span>
+        <span class="word word-known">to</span>
+        <span class="word word-priority">this</span>
+        <span class="word word-unknown">tutorial</span>
+        <span class="word word-known">about</span>
+        <span class="word word-priority">learning</span>
+        <span class="word word-unknown">English</span>
+      </div>
+    </div>
+
+    <div class="test-section">
+      <h2>示例字幕 2</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 4px; padding: 16px; background: rgba(0,0,0,0.3); border-radius: 8px;">
+        <span class="word word-priority">The</span>
+        <span class="word word-unknown">quick</span>
+        <span class="word word-unknown">brown</span>
+        <span class="word word-unknown">fox</span>
+        <span class="word word-unknown">jumps</span>
+        <span class="word word-known">over</span>
+        <span class="word word-priority">the</span>
+        <span class="word word-unknown">lazy</span>
+        <span class="word word-unknown">dog</span>
+      </div>
+    </div>
+
+    <div class="test-section">
+      <h2>使用说明</h2>
+      <ol style="line-height: 2;">
+        <li>打开任意 YouTube 视频（必须有英文字幕 CC）</li>
+        <li>点击视频右下角的 CC 按钮开启字幕</li>
+        <li>插件会自动处理字幕并显示</li>
+        <li><strong>点击单词</strong>可标记为已知/未知</li>
+        <li><strong>右键单词</strong>可打开菜单进行更多操作</li>
+      </ol>
+    </div>
+
+    <div class="test-section" style="text-align: center;">
+      <h2>安装状态</h2>
+      <p style="color: #10B981; font-size: 18px;">✓ 构建成功！</p>
+      <p>请按照以下步骤加载到 Chrome：</p>
+      <ol style="text-align: left; display: inline-block;">
+        <li>打开 Chrome 浏览器</li>
+        <li>访问 <code>chrome://extensions/</code></li>
+        <li>开启"开发者模式"</li>
+        <li>点击"加载已解压的扩展程序"</li>
+        <li>选择 <code>dist</code> 文件夹</li>
+      </ol>
+    </div>
+  </div>
+</body>
+</html>

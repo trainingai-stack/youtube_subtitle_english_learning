@@ -1,0 +1,137 @@
+/* YouTube 字幕英语学习插件样式 */
+
+/* 隐藏原生字幕 */
+.ytp-caption-segment {
+  opacity: 0 !important;
+}
+
+/* 自定义字幕容器 */
+#youtube-subtitle-learning-root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  z-index: 1000 !important;
+  pointer-events: none;
+}
+
+/* 字幕内容区域（可拖动） */
+.subtitle-container {
+  background: rgba(0, 0, 0, 0.85) !important;
+  padding: 16px 24px !important;
+  border-radius: 8px !important;
+  cursor: move !important;
+  pointer-events: auto !important;
+  user-select: none !important;
+  backdrop-filter: blur(4px) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+  transition: box-shadow 0.2s ease !important;
+  transform: translateX(-50%) !important;
+  max-width: 95vw !important;
+  min-width: 200px !important;
+  width: max-content !important;
+}
+
+.subtitle-container:hover {
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* 字幕行 */
+.subtitle-line {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  margin-bottom: 12px !important;
+  line-height: 1.6 !important;
+  width: 100% !important;
+}
+
+.subtitle-line:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* 单词样式 */
+.subtitle-word {
+  cursor: pointer !important;
+  padding: 4px 8px !important;
+  border-radius: 4px !important;
+  transition: all 0.2s ease !important;
+  font-size: 20px !important;
+  font-weight: 500 !important;
+  display: inline-block !important;
+}
+
+.subtitle-word:hover {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 已知单词 - 灰色 */
+.subtitle-word.known {
+  color: #9CA3AF !important;
+}
+
+/* 高频词 - 橙色加粗 */
+.subtitle-word.priority {
+  color: #F97316 !important;
+  font-weight: bold !important;
+  text-shadow: 0 0 10px rgba(249, 115, 22, 0.5) !important;
+}
+
+/* 未知单词 - 白色 */
+.subtitle-word.unknown {
+  color: #FFFFFF !important;
+}
+
+/* 拖动时的样式 */
+.subtitle-container.dragging {
+  opacity: 0.9 !important;
+  cursor: grabbing !important;
+}
+
+/* 上下文菜单动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.context-menu {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* 状态提示动画 */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.status-toast {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* 确保字幕在 YouTube 控件上方 */
+.ytp-caption-window-container {
+  z-index: 100 !important;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .subtitle-container {
+    width: 95% !important;
+  }
+}
